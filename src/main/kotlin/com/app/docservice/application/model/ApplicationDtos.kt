@@ -1,6 +1,7 @@
 package com.app.docservice.application.model
 
 import com.app.docservice.common.serialization.InstantSerializer
+import com.app.docservice.common.serialization.NullableInstantSerializer
 import kotlinx.serialization.Serializable
 import java.time.Instant
 
@@ -38,7 +39,24 @@ data class ApplicationResponse(
     @Serializable(with = InstantSerializer::class)
     val updatedAt: Instant,
     val rejectionReason: String?,
+    val reviewedBy: String?,
+    @Serializable(with = NullableInstantSerializer::class)
+    val reviewedAt: Instant?,
     val documents: List<DocumentResponse>
+)
+
+@Serializable
+data class AdminReviewRequest(
+    val rejectionReason: String? = null
+)
+
+@Serializable
+data class AdminReviewResponse(
+    val id: String,
+    val status: String,
+    val rejectionReason: String? = null,
+    @Serializable(with = InstantSerializer::class)
+    val reviewedAt: Instant
 )
 
 @Serializable

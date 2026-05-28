@@ -1,5 +1,7 @@
 package com.app.docservice
 
+import com.app.docservice.admin.controller.adminRoutes
+import com.app.docservice.admin.service.AdminService
 import com.app.docservice.application.controller.applicationRoutes
 import com.app.docservice.application.repository.ApplicationRepository
 import com.app.docservice.application.repository.DocumentRepository
@@ -70,6 +72,7 @@ fun Application.module() {
         documentRepository,
         documentService
     )
+    val adminService = AdminService(applicationRepository, applicationService)
 
     attributes.put(JwtServiceKey, jwtService)
 
@@ -127,6 +130,12 @@ fun Application.module() {
         authRoutes(authService, userRepository, jwtService)
         applicationRoutes(
             applicationService,
+            applicationRepository,
+            documentService,
+            jwtService
+        )
+        adminRoutes(
+            adminService,
             applicationRepository,
             documentService,
             jwtService

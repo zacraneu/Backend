@@ -13,6 +13,7 @@ data class Application(
     val additionalInfo: String?,
     val status: String,
     val rejectionReason: String? = null,
+    val reviewedBy: UUID? = null,
     val createdAt: Instant,
     val updatedAt: Instant,
     val reviewedAt: Instant? = null

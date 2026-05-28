@@ -80,7 +80,7 @@ class AuthService(
     }
 
     private fun issueTokens(user: User): AuthResponse {
-        val accessToken = jwtService.generateAccessToken(user.id.toString(), user.email)
+        val accessToken = jwtService.generateAccessToken(user.id.toString(), user.email, user.role)
         val refreshToken = jwtService.generateRefreshToken(user.id.toString())
 
         refreshTokenRepository.save(
@@ -98,6 +98,7 @@ class AuthService(
             userId = user.id.toString(),
             email = user.email,
             fullName = user.fullName,
+            role = user.role,
             accessToken = accessToken,
             refreshToken = refreshToken,
             expiresIn = Constants.ACCESS_TOKEN_SECONDS

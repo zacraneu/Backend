@@ -179,6 +179,8 @@ class ApplicationService(
             createdAt = application.createdAt,
             updatedAt = application.updatedAt,
             rejectionReason = application.rejectionReason,
+            reviewedBy = application.reviewedBy?.toString(),
+            reviewedAt = application.reviewedAt,
             documents = documents
         )
     }

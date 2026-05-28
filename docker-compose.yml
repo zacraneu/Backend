@@ -23,7 +23,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: jdbc:postgresql://localhost:5432/docservice
+      DATABASE_URL: jdbc:postgresql://postgres:5432/docservice
       DATABASE_USER: postgres
       DATABASE_PASSWORD: password
       JWT_SECRET: your-secret-key-min-32-chars-long-here!!

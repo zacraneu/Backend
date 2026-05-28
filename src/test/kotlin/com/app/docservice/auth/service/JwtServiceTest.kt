@@ -19,10 +19,11 @@ class JwtServiceTest {
 
     @Test
     fun `generates and verifies access token`() {
-        val token = jwtService.generateAccessToken("user-1", "user@example.com")
+        val token = jwtService.generateAccessToken("user-1", "user@example.com", "ADMIN")
         val decoded = jwtService.verifyAccessToken(token)
         assertEquals("user-1", decoded.subject)
         assertEquals("user@example.com", decoded.getClaim("email").asString())
+        assertEquals("ADMIN", decoded.getClaim("role").asString())
     }
 
     @Test

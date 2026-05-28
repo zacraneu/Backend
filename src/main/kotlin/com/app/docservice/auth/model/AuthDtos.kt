@@ -27,6 +27,7 @@ data class AuthResponse(
     val userId: String,
     val email: String,
     val fullName: String,
+    val role: String,
     val accessToken: String,
     val refreshToken: String,
     val expiresIn: Int

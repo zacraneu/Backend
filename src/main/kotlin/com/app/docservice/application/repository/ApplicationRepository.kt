@@ -27,6 +27,7 @@ class ApplicationRepository {
             it[additionalInfo] = application.additionalInfo
             it[status] = application.status
             it[rejectionReason] = application.rejectionReason
+            it[reviewedBy] = application.reviewedBy
             it[createdAt] = application.createdAt
             it[updatedAt] = application.updatedAt
             it[reviewedAt] = application.reviewedAt
@@ -43,6 +44,7 @@ class ApplicationRepository {
             it[additionalInfo] = application.additionalInfo
             it[status] = application.status
             it[rejectionReason] = application.rejectionReason
+            it[reviewedBy] = application.reviewedBy
             it[updatedAt] = application.updatedAt
             it[reviewedAt] = application.reviewedAt
         }
@@ -112,6 +114,7 @@ class ApplicationRepository {
         additionalInfo = row[ApplicationsTable.additionalInfo],
         status = row[ApplicationsTable.status],
         rejectionReason = row[ApplicationsTable.rejectionReason],
+        reviewedBy = row[ApplicationsTable.reviewedBy],
         createdAt = row[ApplicationsTable.createdAt],
         updatedAt = row[ApplicationsTable.updatedAt],
         reviewedAt = row[ApplicationsTable.reviewedAt]

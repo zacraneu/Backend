@@ -1,6 +1,7 @@
 package com.app.docservice.database.schema
 
 import org.jetbrains.exposed.sql.Table
+import org.jetbrains.exposed.sql.ReferenceOption
 import org.jetbrains.exposed.sql.javatime.timestamp
 
 object UsersTable : Table("users") {
@@ -38,6 +39,9 @@ object ApplicationsTable : Table("applications") {
     val additionalInfo = varchar("additional_info", 1000).nullable()
     val status = varchar("status", 50).default("NEW")
     val rejectionReason = varchar("rejection_reason", 1000).nullable()
+    val reviewedBy = uuid("reviewed_by")
+        .references(UsersTable.id, onDelete = ReferenceOption.SET_NULL)
+        .nullable()
     val createdAt = timestamp("created_at")
     val updatedAt = timestamp("updated_at")
     val reviewedAt = timestamp("reviewed_at").nullable()

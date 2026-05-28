@@ -14,12 +14,13 @@ class JwtService(private val config: JwtConfig) {
         .withAudience(config.audience)
         .build()
 
-    fun generateAccessToken(userId: String, email: String): String {
+    fun generateAccessToken(userId: String, email: String, role: String): String {
         return JWT.create()
             .withIssuer(config.issuer)
             .withAudience(config.audience)
             .withSubject(userId)
             .withClaim("email", email)
+            .withClaim("role", role)
             .withClaim("type", "access")
             .withExpiresAt(Date(System.currentTimeMillis() + 1000L * 60 * 60))
             .sign(algorithm)
